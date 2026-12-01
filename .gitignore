@@ -15,5 +15,7 @@ __pycache__/
 /artifacts/logs/*.status
 /artifacts/logs/kaggle_vctk.json
 /artifacts/experiments/aggregation_advantage/cache/
+/artifacts/bundles/fixed_duration_results_*.tar.gz
+/artifacts/bundles/fixed_duration_results_*.tar.gz.sha256
 /artifacts/env/server_snapshot_20260919/data-inventory.txt
 /.server-backups/
