@@ -1,0 +1,129 @@
+{
+  "git_commit": "33fc3def5ca6975a3dd0645f8d003f836faa9c84",
+  "source_file_sha256": {
+    "FIXED_DURATION_FRAGMENTATION_PROTOCOL.md": "f33819590d081f47c1a428b53cb133d8cc623398d81042143f895850a2492d23",
+    "scripts/run_fixed_duration_attack_asv.py": "a67a37ebf6b18be17bfd1378780bdecb3cd96afce83979ada3691ed36e71a3b8",
+    "src/metrics/fixed_duration_protocol.py": "93a3939d6c6bb6063cf4d1b8228c5875714e4378e3c70ca4d61072adf2131360",
+    "scripts/run_aggregation_advantage_asv.py": "81260221f8165c22c6e60e5185c801564d36050028e377026b857b3a7647da86"
+  },
+  "split": "validation",
+  "protocol": {
+    "version": "fixed-duration-fragmentation-v1",
+    "dataset": "VCTK-0.92-mic2",
+    "dataset_archive_md5": "8a6ba2946b36fcbef0212cad601f4bfa",
+    "dataset_archive_md5_verified": true,
+    "seed": 42,
+    "total_durations_sec": [
+      4,
+      8,
+      16
+    ],
+    "fragment_counts": {
+      "4": [
+        1,
+        2,
+        4
+      ],
+      "8": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "16": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ]
+    },
+    "random_repeats": 100,
+    "min_gap_windows": 1,
+    "base_window_sec": 1.0,
+    "bootstrap_draws": 2000,
+    "target_far": 0.01,
+    "independent_enrollment": true,
+    "one_call_only": true,
+    "selection_shared_across_methods_and_encoders": true,
+    "full_call_channel_before_cropping": true,
+    "validation_threshold_frozen_before_test": false,
+    "primary_contrast": "none/ecapa/D16/M16 minus none/ecapa/D16/M1"
+  },
+  "methods": [
+    "none",
+    "reference",
+    "realistic"
+  ],
+  "checkpoint_sha256": {
+    "reference": "3436db2a88e8d1c35336588225648ad1af9cd314fc67b953abe8e460ad686986",
+    "realistic": "ac8aab10681c8c64f663e1c7dc8d9864e939e492dd5abc58a2465b8190ae3379"
+  },
+  "checkpoint_model_config": {
+    "reference": {
+      "n_fft": 512,
+      "hop_length": 128,
+      "win_length": 512,
+      "n_bands": 64,
+      "hidden_channels": 128,
+      "num_layers": 4,
+      "kernel_size": 3,
+      "lookahead": 0,
+      "alpha": 0.18
+    },
+    "realistic": {
+      "n_fft": 512,
+      "hop_length": 128,
+      "win_length": 512,
+      "n_bands": 64,
+      "hidden_channels": 128,
+      "num_layers": 4,
+      "kernel_size": 3,
+      "lookahead": 0,
+      "alpha": 0.24
+    }
+  },
+  "encoders": [
+    "ecapa",
+    "xvector"
+  ],
+  "encoder_model_sha256": {
+    "ecapa": "2f4bfda0b3229a6c0bacd6760d2421a2a954914f271e985865572e0e4704d026",
+    "xvector": "4ad0b4cbb3755b89ebac6231a5f42e502ac7e584552fd08d1b4870f7022391e0"
+  },
+  "speakers": [
+    "p229",
+    "p237",
+    "p254",
+    "p256",
+    "p282",
+    "p295",
+    "p301",
+    "p307",
+    "p343",
+    "p351",
+    "p374"
+  ],
+  "session_pool": "data/splits/vctk/session_pool_aggregation_validation.csv",
+  "session_pool_sha256": "cf3c2f247cd501056bf90ca20e6b36604e36c6f45c58c3ba52c94eeea652f9c4",
+  "session_pool_manifest_sha256": "187b738367555e3ae3e44a17e5633cdcbcbd3fb2f6f825862d1ceba106ec4bf1",
+  "telephony_config_sha256": "5f0fc5f62c738e0d5d8289b49b830279776b56087a6ef46c1e8b3b5c6be7864f",
+  "thresholds": {
+    "ecapa": 0.38851304875447557,
+    "xvector": 0.9520786098564917
+  },
+  "threshold_source_sha256": null,
+  "outputs": {
+    "aggregates": "/root/autodl-tmp/projects/CloneBlock_RT/artifacts/experiments/fixed_duration/fixed_duration_validation_aggregates.csv",
+    "aggregates_sha256": "c4c9c64df5aa567cd1920c9aa2a6b17b55d1bfa5d1adb01f3f642131e4f9a7f1",
+    "trials": "/root/autodl-tmp/projects/CloneBlock_RT/artifacts/experiments/fixed_duration/fixed_duration_validation_trials.csv",
+    "trials_sha256": "12c96246a2de233f59d0cf4a4ed6e4cb76a6a5cc6b95d6633b09e5a010e23d61"
+  },
+  "versions": {
+    "numpy": "1.26.4",
+    "soundfile": "0.12.1",
+    "torch": "2.5.1+cu121",
+    "torchaudio": "2.5.1+cu121",
+    "speechbrain": "1.0.3"
+  }
+}

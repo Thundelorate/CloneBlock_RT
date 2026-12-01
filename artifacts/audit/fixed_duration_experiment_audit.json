@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "splits": [
+    {
+      "split": "validation",
+      "aggregate_rows": 158400,
+      "trial_rows": 1742400,
+      "speakers": 11,
+      "attack_sessions": 22,
+      "conditions": 12,
+      "random_repeats": 100,
+      "aggregates_sha256": "c4c9c64df5aa567cd1920c9aa2a6b17b55d1bfa5d1adb01f3f642131e4f9a7f1",
+      "trials_sha256": "12c96246a2de233f59d0cf4a4ed6e4cb76a6a5cc6b95d6633b09e5a010e23d61"
+    },
+    {
+      "split": "test",
+      "aggregate_rows": 158400,
+      "trial_rows": 1742400,
+      "speakers": 11,
+      "attack_sessions": 22,
+      "conditions": 12,
+      "random_repeats": 100,
+      "aggregates_sha256": "00982d82038c06f620f99f3e7bb407dfdb20811ff7271e3452250cf8f1e0d0e8",
+      "trials_sha256": "8027f2fe4f5087254650284fa3503c4d4485818d1ce12df13b81c50d674fb7e1"
+    }
+  ]
+}

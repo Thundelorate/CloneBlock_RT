@@ -1,0 +1,9 @@
+{
+  "split": "test",
+  "target_far": 0.01,
+  "thresholds": {
+    "ecapa": 0.38851304875447557,
+    "xvector": 0.9520786098564917
+  },
+  "calibration_condition": "none/D4/M1 validation impostors"
+}

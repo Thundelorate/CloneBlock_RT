@@ -1,0 +1,103 @@
+{
+  "question": "At D=16 s, is M=16 more effective than M=1 without defense?",
+  "decision": "not_supported",
+  "rule": "ECAPA target-score CI must be positive, ECAPA margin must not be significantly negative, and x-vector must not show a significantly negative transfer.",
+  "results": [
+    {
+      "method": "none",
+      "encoder": "ecapa",
+      "total_duration_sec": 16,
+      "fragment_count": 16,
+      "contrast": "fragmented_minus_contiguous_same_duration",
+      "metric": "target_score",
+      "estimate": 0.05679835428913067,
+      "ci_low": 0.03471514997391038,
+      "ci_high": 0.08074681545219903,
+      "speakers": 11
+    },
+    {
+      "method": "none",
+      "encoder": "ecapa",
+      "total_duration_sec": 16,
+      "fragment_count": 16,
+      "contrast": "fragmented_minus_contiguous_same_duration",
+      "metric": "margin",
+      "estimate": -0.03195808021617286,
+      "ci_low": -0.05883684388760349,
+      "ci_high": -0.00232690980165643,
+      "speakers": 11
+    },
+    {
+      "method": "none",
+      "encoder": "ecapa",
+      "total_duration_sec": 16,
+      "fragment_count": 16,
+      "contrast": "fragmented_minus_contiguous_same_duration",
+      "metric": "acceptance",
+      "estimate": 0.06181818181818182,
+      "ci_low": 0.0004545454545454549,
+      "ci_high": 0.14455681818181815,
+      "speakers": 11
+    },
+    {
+      "method": "none",
+      "encoder": "xvector",
+      "total_duration_sec": 16,
+      "fragment_count": 16,
+      "contrast": "fragmented_minus_contiguous_same_duration",
+      "metric": "target_score",
+      "estimate": 0.002320167690611547,
+      "ci_low": 0.00041930978424903543,
+      "ci_high": 0.00462940398685776,
+      "speakers": 11
+    },
+    {
+      "method": "none",
+      "encoder": "xvector",
+      "total_duration_sec": 16,
+      "fragment_count": 16,
+      "contrast": "fragmented_minus_contiguous_same_duration",
+      "metric": "margin",
+      "estimate": -0.003935986582681162,
+      "ci_low": -0.005095535236634197,
+      "ci_high": -0.0027343348015693527,
+      "speakers": 11
+    },
+    {
+      "method": "none",
+      "encoder": "xvector",
+      "total_duration_sec": 16,
+      "fragment_count": 16,
+      "contrast": "fragmented_minus_contiguous_same_duration",
+      "metric": "acceptance",
+      "estimate": 0.02727272727272727,
+      "ci_low": -0.015909090909090904,
+      "ci_high": 0.07818181818181817,
+      "speakers": 11
+    },
+    {
+      "method": "none",
+      "encoder": "ecapa",
+      "total_duration_sec": 16,
+      "fragment_count": 16,
+      "contrast": "fragmented_minus_contiguous_same_duration",
+      "metric": "eer",
+      "estimate": -0.0027272727272727258,
+      "ci_low": -0.009545454545454544,
+      "ci_high": 0.007251136363636358,
+      "speakers": 11
+    },
+    {
+      "method": "none",
+      "encoder": "xvector",
+      "total_duration_sec": 16,
+      "fragment_count": 16,
+      "contrast": "fragmented_minus_contiguous_same_duration",
+      "metric": "eer",
+      "estimate": 0.050454545454545474,
+      "ci_low": -0.002388636363636358,
+      "ci_high": 0.10352386363636362,
+      "speakers": 11
+    }
+  ]
+}
