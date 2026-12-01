@@ -233,7 +233,10 @@ def load_defense(path: Path | None, device: torch.device) -> STFTMaskDefense | N
         return None
     payload = torch.load(path, map_location="cpu")
     state = checkpoint_state(payload)
-    model = STFTMaskDefense().to(device)
+    model_config = payload.get("model_config", {}) if isinstance(payload, dict) else {}
+    if model_config is not None and not isinstance(model_config, dict):
+        raise ValueError(f"Checkpoint {path} has a non-mapping model_config")
+    model = STFTMaskDefense(model_config or {}).to(device)
     candidates = [state]
     for prefix in ("module.", "model.", "defense."):
         if state and all(key.startswith(prefix) for key in state):

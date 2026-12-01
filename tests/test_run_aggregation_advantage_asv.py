@@ -71,6 +71,31 @@ class AggregationAsvRunnerTest(unittest.TestCase):
             restored = load_defense(path, torch.device("cpu"))
             self.assertIsNotNone(restored)
 
+    def test_defense_loader_restores_checkpoint_model_config(self):
+        from src.models.defense_stftmask import STFTMaskDefense
+
+        with tempfile.TemporaryDirectory() as directory:
+            config = {
+                "n_fft": 512,
+                "hop_length": 128,
+                "win_length": 512,
+                "n_bands": 64,
+                "hidden_channels": 128,
+                "num_layers": 4,
+                "kernel_size": 3,
+                "lookahead": 0,
+                "alpha": 0.24,
+            }
+            model = STFTMaskDefense(config)
+            path = Path(directory) / "checkpoint.pt"
+            torch.save(
+                {"model_state_dict": model.state_dict(), "model_config": config},
+                path,
+            )
+            restored = load_defense(path, torch.device("cpu"))
+            self.assertIsNotNone(restored)
+            self.assertAlmostEqual(restored.cfg.alpha, 0.24)
+
     def test_identity_query_transform_preserves_shape(self):
         waveforms = np.ones((3, 16000), dtype=np.float32) * 0.1
         telephony = IdentityTelephony()
