@@ -18,7 +18,7 @@
     "random_K",
     "self_consistency_K"
   ],
-  "manifest_sha256": "3476d23197b2ed5001463880c8decedb2cb8e931aeb827cbb181d125fbf10692",
-  "rows_sha256": "0f9604a00f24842bd49621989511de2f668bf1746c4d666d0a430594fed0b081",
-  "trials_sha256": "47fac0054a7efd850d2cd855219af387e40bde9cf8577a3aa4b95d5f2c145d34"
+  "manifest_sha256": "44171c191580cbe01f9497cb9bf8f59764bb268acd9cdcaf183a8e4fddc7a264",
+  "rows_sha256": "8924100862c6105352221bdf632ce4edcfb42e39cca6b60f3b5073bffb8baacd",
+  "trials_sha256": "e755b3abfe00405462f3445cdd3e471fe51322fa06c54f8221f17026587c9b5b"
 }

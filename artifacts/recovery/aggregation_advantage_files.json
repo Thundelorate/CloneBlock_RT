@@ -1,7 +1,7 @@
 {
-  "created_utc": "2026-10-22T03:43:59.438391+00:00",
-  "git_commit": "e1f423b838c5cc6827ef6505b98fe85fdcfc384a",
-  "git_branch": "",
+  "created_utc": "2026-12-01T20:32:08.650294+00:00",
+  "git_commit": "55d3147b0f295e8bc25d4b849c539c78c26a66bd",
+  "git_branch": "experiments/icassp-supplement",
   "scope": "Experiment results only; excludes VCTK, pretrained encoders and Python environments.",
   "restore": "Extract at the CloneBlock_RT repository root and verify every SHA-256 below.",
   "files": [
@@ -12,8 +12,8 @@
     },
     {
       "path": "data/splits/vctk/aggregation_session_pool_manifest.json",
-      "bytes": 10940,
-      "sha256": "970fe0fc8308f8a847569013297e90ab9d6c76e071d7e93a8db5936aadfad617"
+      "bytes": 10943,
+      "sha256": "187b738367555e3ae3e44a17e5633cdcbcbd3fb2f6f825862d1ceba106ec4bf1"
     },
     {
       "path": "data/splits/vctk/session_pool_aggregation_validation.csv",
@@ -37,48 +37,48 @@
     },
     {
       "path": "artifacts/experiments/aggregation_advantage/aggregation_asv_validation_aggregates.csv",
-      "bytes": 19980718,
-      "sha256": "1b47ccca050aaf2855cbdb3c5cc714f0d3bfd3565ce8a54134acdc76fcae5ec3"
+      "bytes": 19982910,
+      "sha256": "9034370ef06d321322559922e7f956ac80a8da6cb88cbc974f84937d6a3c0f6b"
     },
     {
       "path": "artifacts/experiments/aggregation_advantage/aggregation_asv_validation_trials.csv",
-      "bytes": 107098043,
-      "sha256": "10f8eb9d7f59215459d7fa348272af205e72c1c41475402621dc2672c2f69bda"
+      "bytes": 107102784,
+      "sha256": "03b847c51ae852dc842370b9de338160e3d6641f29ff9a609b53a92e1e723d7b"
     },
     {
       "path": "artifacts/experiments/aggregation_advantage/aggregation_asv_validation_thresholds.json",
       "bytes": 208,
-      "sha256": "7ff15a68643c8bc6318babd0e39c3602564506f26eeb77fc11ce7ddc7df9a133"
+      "sha256": "ac8df396af168cb5ab4071793b45ed34e1badda35fa243c473401709dfb0d6fd"
     },
     {
       "path": "artifacts/experiments/aggregation_advantage/aggregation_asv_validation_manifest.json",
-      "bytes": 3662,
-      "sha256": "31dd5b8a6f3f3e0d564637233a9df31783bb21bd9961b2bb55c96ff021128ac0"
+      "bytes": 3646,
+      "sha256": "1fc557c403fdf037ef69c5205211513775ab4798249f27d9b425b0fd4bc66694"
     },
     {
       "path": "artifacts/experiments/aggregation_advantage/aggregation_asv_test_aggregates.csv",
-      "bytes": 19587987,
-      "sha256": "0f9604a00f24842bd49621989511de2f668bf1746c4d666d0a430594fed0b081"
+      "bytes": 19590087,
+      "sha256": "8924100862c6105352221bdf632ce4edcfb42e39cca6b60f3b5073bffb8baacd"
     },
     {
       "path": "artifacts/experiments/aggregation_advantage/aggregation_asv_test_trials.csv",
-      "bytes": 102685730,
-      "sha256": "47fac0054a7efd850d2cd855219af387e40bde9cf8577a3aa4b95d5f2c145d34"
+      "bytes": 102689197,
+      "sha256": "e755b3abfe00405462f3445cdd3e471fe51322fa06c54f8221f17026587c9b5b"
     },
     {
       "path": "artifacts/experiments/aggregation_advantage/aggregation_asv_test_thresholds.json",
       "bytes": 202,
-      "sha256": "4d01c34f0fc42c289fb83435bc2316760782736eb47fc4a0403650f40dbb32c8"
+      "sha256": "35bf9f97227649dbf667028cd0409a4492f66171fbb5e0b4566686221023d1f0"
     },
     {
       "path": "artifacts/experiments/aggregation_advantage/aggregation_asv_test_manifest.json",
-      "bytes": 3699,
-      "sha256": "3476d23197b2ed5001463880c8decedb2cb8e931aeb827cbb181d125fbf10692"
+      "bytes": 3683,
+      "sha256": "44171c191580cbe01f9497cb9bf8f59764bb268acd9cdcaf183a8e4fddc7a264"
     },
     {
       "path": "artifacts/tables/paper_icassp/aggregation_asv_summary.csv",
-      "bytes": 37380,
-      "sha256": "cbf175bcde66f1ec25235fb9fec12b14a8689067bff49ac8348b146e5b4b529b"
+      "bytes": 37082,
+      "sha256": "da603f0f3c5f8c052cb04b436299c9d45b733fbc2085bf45210e47ddba999133"
     },
     {
       "path": "artifacts/tables/paper_icassp/aggregation_asv_summary.json",
@@ -87,48 +87,48 @@
     },
     {
       "path": "artifacts/tables/paper_icassp/aggregation_asv_contrasts.csv",
-      "bytes": 77181,
-      "sha256": "aaf38dcd425fa87fd1beb4dc39b5f2db8410f10bf6080fa809035824bd6ba8ab"
+      "bytes": 76934,
+      "sha256": "b104de0396f9134dc90960113bb70a9e170fe52dd2a3996ca81fc1600c16af00"
     },
     {
       "path": "artifacts/tables/paper_icassp/aggregation_attack_strength.tex",
       "bytes": 945,
-      "sha256": "4e2a9a7fd6f3af0fc92a4efca8990e74f01d6ee27c69da7d4166faa87683636b"
+      "sha256": "4c3997ebd9445e6cba8547814ad76b46813933ff9f2d5bc55682dacccc95d7f7"
     },
     {
       "path": "artifacts/tables/paper_icassp/aggregation_defense_comparison.tex",
       "bytes": 583,
-      "sha256": "2128c7466c0dbdccd7121248f22db07b162c9f5ec4c475436754a6a8983f4eec"
+      "sha256": "012afda226774f43df321f29f6501bb9142e9389c12f2e5dd12ff78546d6b112"
     },
     {
       "path": "artifacts/tables/paper_icassp/aggregation_contrasts.tex",
       "bytes": 2200,
-      "sha256": "1a980d72a438ad6a81cfff2909918c959783ea58591489066d055e1b238e1cae"
+      "sha256": "1db1ee1b5e588c25dd204f98f712f9d5cadf9ddc854ccd0bcbe8c3534a7480b5"
     },
     {
       "path": "artifacts/tables/paper_icassp/aggregation_fragmentation_control.tex",
-      "bytes": 782,
-      "sha256": "77a30c18155f5ca296de772b0f64fa1abf5713fedffb65d34b9fc16ef15696e6"
+      "bytes": 784,
+      "sha256": "08fde910fc33c90696da8bed28fec917523f27064b44dfd2497f5bf16cd4cfeb"
     },
     {
       "path": "artifacts/tables/paper_icassp/aggregation_claim_decision.json",
       "bytes": 1144,
-      "sha256": "41015e14e6d251bf345848df9cae1091581108800e2d66e9ea11e54e0d4eeb26"
+      "sha256": "599a1af4670e637d0f935d4e85f55d618553346047c7637830392a45bfb5c79b"
     },
     {
       "path": "artifacts/figures/aggregation_asv_curves.png",
-      "bytes": 264670,
-      "sha256": "a32b92baa046362f5034c7b1db193139ed5f998428e7579c38e481044a840a74"
+      "bytes": 264197,
+      "sha256": "ca5fd43b6c0e2e4dd3c0f9abd6eec85c9dc1ab3a6b912db0714ebb8091237238"
     },
     {
       "path": "artifacts/figures/aggregation_asv_curves.pdf",
-      "bytes": 25994,
-      "sha256": "f24987e2e298d94cf0f9b8d3b0dd5d4a2abe04887faef110f1456c8f0660ad8a"
+      "bytes": 25979,
+      "sha256": "734ad31e23c2d2dedd1196ac6bdb6ed8e3d62442fb762fac3119dbd30728f472"
     },
     {
       "path": "artifacts/audit/aggregation_asv_test_audit.json",
       "bytes": 544,
-      "sha256": "dfe7d4a315c4fe9d9e45545655800b690d0b77bdb834c49080e3d26368bc194d"
+      "sha256": "061fe65f53968295b091735bd3b6d3b30526488928b7a3aa56d631d5cc350e50"
     }
   ]
 }

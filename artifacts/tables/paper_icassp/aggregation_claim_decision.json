@@ -4,9 +4,9 @@
   "primary_claim": {
     "description": "Random K=16 aggregation improves target similarity over K=1.",
     "contrast": {
-      "estimate": 0.2557356667688835,
-      "ci_low": 0.2422149359600684,
-      "ci_high": 0.2666259392216573,
+      "estimate": 0.2557373938449033,
+      "ci_low": 0.2422163175064778,
+      "ci_high": 0.2666281463234323,
       "n_speakers": 11
     },
     "criterion": "estimate > 0 and bootstrap 95% CI lower bound > 0",
@@ -14,15 +14,15 @@
   },
   "secondary_evidence": {
     "self_consistency_k16_vs_k1_target_similarity": {
-      "estimate": 0.1475013800337715,
-      "ci_low": 0.1295284491542223,
-      "ci_high": 0.1661754133918811,
+      "estimate": 0.1474976106617007,
+      "ci_low": 0.1295228888657763,
+      "ci_high": 0.1661674374721536,
       "n_speakers": 11
     },
     "self_consistency_k16_vs_contiguous_k16_target_similarity": {
-      "estimate": 0.012580374158552,
-      "ci_low": -0.0160397785154739,
-      "ci_high": 0.0407596371446814,
+      "estimate": 0.0125792657599759,
+      "ci_low": -0.016042389688774,
+      "ci_high": 0.0407622991055408,
       "n_speakers": 11
     }
   },
