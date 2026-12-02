@@ -444,6 +444,13 @@ def evaluate_targeted_k16_proxy(
     return float(np.mean(vals)) if vals else float("nan")
 
 
+def identity_margin_loss(attack, target, negatives):
+    """Exploratory train-only confusion loss; not a privacy guarantee."""
+    if negatives.shape[0] == 0:
+        return attack.sum() * 0.0
+    return F.relu(torch.dot(attack, target) - (negatives.detach() @ attack).max() + 0.1)
+
+
 def parse_args():
     p = argparse.ArgumentParser(description="CloneBlock-RT training")
     p.add_argument("--config", type=str, default=str(REPO_ROOT / "configs" / "train_v0.yaml"))
@@ -462,6 +469,7 @@ def parse_args():
     p.add_argument("--w_tgt", type=float, default=None)
     p.add_argument("--w_away", type=float, default=None)
     p.add_argument("--w_energy", type=float, default=None)
+    p.add_argument("--identity_margin_weight", type=float, default=0.0)
     p.add_argument("--eot_prob", type=float, default=None)
     p.add_argument("--seed", type=int, default=None)
     p.add_argument("--train_subset_size", type=int, default=None)
@@ -723,6 +731,7 @@ def main():
                 "loss_rank",
                 "loss_ceiling",
                 "loss_kagg",
+                "loss_identity_margin",
                 "loss_tgt",
                 "loss_away",
                 "loss_rec",
@@ -782,6 +791,7 @@ def main():
                 rank_k = 16
             rank_k_hist[rank_k] = rank_k_hist.get(rank_k, 0) + 1
             loss_kagg = torch.tensor(0.0, device=device)
+            loss_identity_margin = torch.tensor(0.0, device=device)
             loss_tgt = torch.tensor(0.0, device=device)
             loss_away = torch.tensor(0.0, device=device)
             k16_proxy = torch.tensor(float("nan"), device=device)
@@ -1001,6 +1011,14 @@ def main():
                         e_def_k16 = F.normalize(z_sel_def_t[idx_top].mean(dim=0), dim=0)
                         cos_k16 = torch.dot(e_def_k16, e_ref)
                         k16_proxy = cos_k16
+                        if args.identity_margin_weight > 0:
+                            negative_indices = [
+                                i for i, item in enumerate(rows)
+                                if str(item["speaker_id"]) != str(anchor_spk)
+                            ]
+                            if negative_indices:
+                                negative = z_x[negative_indices].detach()
+                                loss_identity_margin = identity_margin_loss(e_def_k16, e_ref, negative)
 
                         tau = float(args.att_tau)
                         if str(args.att_margin_mode) == "logistic":
@@ -1142,6 +1160,7 @@ def main():
                 + w_kagg_eff * loss_kagg
                 + w_tgt_eff * loss_tgt
                 + w_away_eff * loss_away
+                + args.identity_margin_weight * max(0.0, (step - stage1_steps) / max(1, max_steps - stage1_steps)) * loss_identity_margin
             )
 
             optimizer.zero_grad(set_to_none=True)
@@ -1157,6 +1176,7 @@ def main():
                 "loss_rank": float(loss_rank.item()),
                 "loss_ceiling": float(loss_ceiling.item()),
                 "loss_kagg": float(loss_kagg.item()),
+                "loss_identity_margin": float(loss_identity_margin.item()),
                 "loss_tgt": float(loss_tgt.item()),
                 "loss_away": float(loss_away.item()),
                 "loss_rec": float(loss_rec.item()),
@@ -1279,6 +1299,9 @@ def main():
                     payload = {
                         "model_state_dict": model.state_dict(),
                         "model_config": model_cfg,
+                        "training_args": vars(args),
+                        "loss_config": loss_cfg,
+                        "train_config": train_cfg,
                         "dataset": dataset,
                         "step": step,
                         "run_name": args.run_name,
